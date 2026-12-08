@@ -1,0 +1,8 @@
+- name: Check routing table
+  ansible.builtin.command: route -v
+  register: route_result
+  changed_when: false
+  
+- name: Display routing table  
+  ansible.builtin.debug:
+    var: route_result.stdout

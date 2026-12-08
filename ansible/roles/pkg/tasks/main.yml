@@ -1,0 +1,6 @@
+- name: Package install
+  ansible.builtin.apt:
+    name:
+      - curl
+      - net-tools
+    state: present

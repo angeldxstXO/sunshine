@@ -1,0 +1,21 @@
+- name: Caddyn asennus
+  ansible.builtin.apt:
+    name: caddy
+    state: present
+    update_cache: true
+  
+- name: Caddy päälle
+  ansible.builtin.systemd_service:
+    name: caddy
+    enabled: true
+    state: started
+
+- name: Caddyfile
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    owner: root
+    group: caddy
+    mode: "0644"
+    validate: "caddy validate --adapter caddyfile --config %s"
+  notify: Reload Caddy
