@@ -1,0 +1,3 @@
+- copy:
+    dest: /tmp/hello-ansible
+    content: "Hell Sunshine \n"

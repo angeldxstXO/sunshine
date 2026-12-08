@@ -1,0 +1,17 @@
+- group:
+    name: "sudoless"
+    state: present
+- user:
+    name: "puolukka"
+    state: present
+    groups: [ "sudoless", "sudo", "adm" ]
+- authorized_key:
+    user: "puolukka"
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGBl3pvg0bV8N2idaP/mxYYV3IVRdK2LldZDo0t8lDT0 angeldxst@debian"
+- copy: 
+    dest: "/etc/sudoers.d/sudoless"
+    content: "%sudoless ALL = (ALL) PASSWD: ALL\n"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+    

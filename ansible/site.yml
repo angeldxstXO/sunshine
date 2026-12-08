@@ -1,0 +1,8 @@
+- hosts: all
+  become: true
+  roles:
+    - hello
+    - puolukka
+    - pkg
+    - route
+    - caddy

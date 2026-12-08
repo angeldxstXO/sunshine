@@ -1,0 +1,14 @@
+- name: File test for Puolukka
+  hosts: puolukka
+  become: true
+  tasks:
+    - name: Kirjoita tiedosto
+      ansible.builtin.copy:
+        dest: /etc/esim.txt
+        content:
+          yy
+          kaa
+          koo
+        owner: root
+        group: root
+        mode: '0644'
